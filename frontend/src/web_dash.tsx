@@ -63,6 +63,7 @@ interface ALERT_SCHEMA {
   remediationSteps: string[];
 }
 
+
 interface TelemetryBucket {
   window: string;
   packetsPerSec: number;
@@ -90,7 +91,6 @@ interface SentinelConfig {
   enableMitreEnrichment: boolean;
   autoMapSshBruteForce: boolean;
   retentionDays: number;
-  encryptSqliteLogs: boolean;
   pollingSeconds: number;
 }
 
@@ -337,7 +337,6 @@ export default function SentinelDashboard() {
     enableMitreEnrichment: true,
     autoMapSshBruteForce: true,
     retentionDays: 30,
-    encryptSqliteLogs: true,
     pollingSeconds: 5,
   });
 
@@ -521,7 +520,7 @@ export default function SentinelDashboard() {
               Sentinel Overview Dashboard
             </h1>
             <p className="text-sm text-slate-500">
-              Passive SPAN Monitor · Hybrid Rules + Isolation Forest · Encrypted SQLite Store
+              Passive SPAN Monitor · Hybrid Rules + Isolation Forest · SQLite Store
             </p>
           </div>
 
@@ -553,7 +552,7 @@ export default function SentinelDashboard() {
                 Sentinel System Configuration
               </CardTitle>
               <CardDescription className="text-slate-500">
-                Adjust Isolation Forest sensitivity, MITRE ATT&amp;CK enrichment, and encrypted SQLite retention.
+                Adjust Isolation Forest sensitivity, MITRE ATT&amp;CK enrichment, and SQLite retention.
               </CardDescription>
             </CardHeader>
 
@@ -741,21 +740,6 @@ export default function SentinelDashboard() {
                       />
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between rounded-lg border border-sky-100 bg-sky-50/50 p-3">
-                    <div>
-                      <Label className="text-sm font-medium">Encrypted SQLite Log Writing</Label>
-                      <p className="text-xs text-slate-500">
-                        Encrypt normalized telemetry records at rest on local NVMe storage.
-                      </p>
-                    </div>
-                    <Switch
-                      checked={config.encryptSqliteLogs}
-                      onCheckedChange={(checked) =>
-                        setConfig({ ...config, encryptSqliteLogs: checked })
-                      }
-                    />
-                  </div>
                 </TabsContent>
               </Tabs>
 
@@ -860,13 +844,7 @@ export default function SentinelDashboard() {
                     <ShieldAlert className="h-5 w-5 text-red-600" />
                     Alert Feed Window
                   </CardTitle>
-                  <CardDescription className="text-slate-500">
-                    Live unacknowledged detections requiring triage (click any alert for evidence)
-                  </CardDescription>
                 </div>
-                <Badge className="bg-red-100 text-red-700 border-red-200 hover:bg-red-100">
-                  {unacknowledgedAlerts.length} Active
-                </Badge>
               </div>
             </CardHeader>
 
